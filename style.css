@@ -13,6 +13,7 @@
     margin: auto;
     font-size: 5rem;
     font-family: monospace;
+    overflow: hidden;
 }
 
 .buttons {
@@ -24,7 +25,6 @@
     font-size: 3rem;
     font-family: monospace;
     background-color:darkgray;
-    z-index: 999;
     cursor: pointer;
     transition: 0.2s;
 }
@@ -65,14 +65,14 @@
     background-color: rgb(255, 136, 0);
 }
 
-.backspace {
+.all-clear {
     background-color: rgb(255, 86, 80);
 }
 
-.backspace:hover {
+.all-clear:hover {
     background-color: rgb(245, 137, 97);
 }
 
-.backspace:active {
+.all-clear:active {
     background-color: rgb(228, 68, 68);
 }
