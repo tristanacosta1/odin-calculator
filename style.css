@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+  
+}
+
+.display {
+    border: 2px solid black;
+    height: calc((40rem - 4 * 6px) / 5);
+    width: 40rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin: auto;
+    font-size: 5rem;
+    font-family: monospace;
+}
+
+.buttons {
+    flex: 0 0 calc((100% - 4 * 6px) / 5);
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-family: monospace;
+    background-color:darkgray;
+    z-index: 999;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.buttons:hover {
+    background-color: lightgray;
+}
+
+.buttons:active {
+    background-color: grey;
+}
+
+.buttons-container { 
+    display: flex;
+    flex-wrap: wrap;
+    margin: auto;
+    width: 40rem;
+    gap: 6px;
+    padding: 6px 0 0 0;
+}
+
+.equal {
+    flex: 0 0 100%;
+    aspect-ratio: auto;
+    height: calc((40rem - 4 * 6px) / 5);
+    background-color: darkgray;
+}
+
+.operator {
+    background-color: orange;
+}
+
+.operator:hover {
+    background-color: rgb(255, 196, 0);
+}
+
+.operator:active {
+    background-color: rgb(255, 136, 0);
+}
+
+.backspace {
+    background-color: rgb(255, 86, 80);
+}
+
+.backspace:hover {
+    background-color: rgb(245, 137, 97);
+}
+
+.backspace:active {
+    background-color: rgb(228, 68, 68);
+}
