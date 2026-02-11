@@ -2,39 +2,38 @@ let operator = "";
 let numberOne = "0";
 let numberTwo = "";
 
-function add(numberOne, numberTwo) {
-    return numberOne + numberTwo;
+function add(numOne, numTwo) {
+    return numOne + numTwo;
 }
 
-function subtract(numberOne, numberTwo) {
-    return numberOne - numberTwo;
+function subtract(numOne, numTwo) {
+    return numOne - numTwo;
 }
 
-function multiply(numberOne, numberTwo) {
-    return numberOne * numberTwo;
+function multiply(numOne, numTwo) {
+    return numOne * numTwo;
 }
 
-function divide(numberOne, numberTwo) {
-    return numberOne / numberTwo;
+function divide(numOne, numTwo) {
+    return numOne / numTwo;
 }
 
-function operate(operator, numberOne, numberTwo) {
-    switch(operator) {
+function operate(operate, numOne, numTwo) {
+    let number1 = Number(numOne);
+    let number2 = Number(numTwo);
+
+    switch(operate) {
         case "+":
-            add(numberOne, numberTwo);
-            break;
+            return add(number1, number2);
 
         case "-":
-            subtract(numberOne, numberTwo);
-            break;
+            return subtract(number1, number2);
 
         case "*":
-            multiply(numberOne, numberTwo);
-            break;
+            return multiply(number1, number2);
 
         case "/":
-            divide(numberOne, numberTwo);
-            break;
+            return divide(number1, number2);
     }
 }
 
@@ -64,7 +63,9 @@ let operators = document.querySelectorAll(".operator");
 
 operators.forEach((operatorButton) => {
     operatorButton.addEventListener('click', () => {
-        if (operator === "") {
+        if (operator !== "") {
+            return;
+        } else if (operator === "") {
             display.textContent += operator = operatorButton.textContent;
         }else {
             display.textContent = display.textContent.slice(0, -1);
@@ -93,6 +94,10 @@ digits.forEach((button) => {
     });
 });
 
+let equal = document.querySelector(".equal");
+equal.addEventListener('click', () => {
+    display.textContent = operate(operator, numberOne, numberTwo);
+});
 
 
 
