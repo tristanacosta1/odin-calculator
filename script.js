@@ -68,12 +68,13 @@ operators.forEach((operatorButton) => {
         if (operator !== "" && numberTwo !== ""){
             display.textContent = numberOne = operate(operator, numberOne, numberTwo);
             display.textContent += operator = operatorButton.textContent;
+        } else if (operator !== "" && numberOne !== ""){
+            display.textContent = display.textContent.slice(0, -1);
+            display.textContent += operator = operatorButton.textContent;
+        
         } else if (operator !== "") {
             display.textContent += operator = operatorButton.textContent;
         } else if (operator === "") {
-            display.textContent += operator = operatorButton.textContent;
-        } else {
-            display.textContent = display.textContent.slice(0, -1);
             display.textContent += operator = operatorButton.textContent;
         }
     });
