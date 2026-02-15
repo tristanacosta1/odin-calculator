@@ -19,7 +19,6 @@ function divide(numOne, numTwo) {
 }
 
 function operate(operate, numOne, numTwo) {
-    operator = "";
     numberTwo = "";
 
     let number1 = Number(numOne);
@@ -66,11 +65,14 @@ let operators = document.querySelectorAll(".operator");
 
 operators.forEach((operatorButton) => {
     operatorButton.addEventListener('click', () => {
-        if (operator !== "") {
-            return;
+        if (operator !== "" && numberTwo !== ""){
+            display.textContent = numberOne = operate(operator, numberOne, numberTwo);
+            display.textContent += operator = operatorButton.textContent;
+        } else if (operator !== "") {
+            display.textContent += operator = operatorButton.textContent;
         } else if (operator === "") {
             display.textContent += operator = operatorButton.textContent;
-        }else {
+        } else {
             display.textContent = display.textContent.slice(0, -1);
             display.textContent += operator = operatorButton.textContent;
         }
@@ -99,6 +101,7 @@ digits.forEach((button) => {
 
 let equal = document.querySelector(".equal");
 equal.addEventListener('click', () => {
+    if (numberOne === "0") return;
     display.textContent = numberOne = operate(operator, numberOne, numberTwo);
 });
 
