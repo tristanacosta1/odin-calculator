@@ -1,6 +1,7 @@
 let operator = "";
 let numberOne = "0";
 let numberTwo = "";
+let result = false;
 
 function add(numOne, numTwo) {
     return numOne + numTwo;
@@ -20,6 +21,7 @@ function divide(numOne, numTwo) {
 
 function operate(operate, numOne, numTwo) {
     numberTwo = "";
+    operator = "";
 
     let number1 = Number(numOne);
     let number2 = Number(numTwo);
@@ -43,6 +45,9 @@ function setNumberOne(number) {
     if (numberOne === "0") {
         numberOne = number;
         return numberOne;
+    } else if (result === true) {
+        result = false;
+        return numberOne = number;
     } else {
         numberOne += number;
         return numberOne;
@@ -90,13 +95,14 @@ allClear.addEventListener(`click`, () => {
 let digits = document.querySelectorAll(".digits");
 digits.forEach((button) => {
     button.addEventListener(`click`, () => {
-        if (operator === ""){
+        if (result === true){
+            display.textContent = setNumberOne(button.textContent);
+        }
+        else if (operator === ""){
             display.textContent = setNumberOne(button.textContent);
         } else {
-
             display.textContent += setNumberTwo(button.textContent);
         }
-        
     });
 });
 
@@ -104,6 +110,7 @@ let equal = document.querySelector(".equal");
 equal.addEventListener('click', () => {
     if (numberOne === "0") return;
     display.textContent = numberOne = operate(operator, numberOne, numberTwo);
+    result = true;
 });
 
 
