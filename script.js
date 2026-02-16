@@ -2,6 +2,7 @@ let operator = "";
 let numberOne = "0";
 let numberTwo = "";
 let result = false;
+let error = false;
 
 function add(numOne, numTwo) {
     return numOne + numTwo;
@@ -25,7 +26,11 @@ function operate(operate, numOne, numTwo) {
 
     let number1 = Number(numOne);
     let number2 = Number(numTwo);
-    
+
+    if (operate === "/" && number2 === 0){
+        error = true;
+        return "ERROR!!!";
+    }
 
     switch(operate) {
         case "+":
@@ -64,7 +69,7 @@ function setNumberTwo(number) {
 }
 
 function ifFloat(value) {
-    if (value % 1 !== 0) {
+    if (value % 1 !== 0 && typeof(value) !== "string") {
         return value.toFixed(2);
     } else {
         return value;
@@ -77,6 +82,8 @@ let operators = document.querySelectorAll(".operator");
 
 operators.forEach((operatorButton) => {
     operatorButton.addEventListener('click', () => {
+        if (error) return;
+
         if (operator !== "" && numberTwo !== ""){
             display.textContent = numberOne = operate(operator, numberOne, numberTwo);
             display.textContent += operator = operatorButton.textContent;
@@ -97,11 +104,15 @@ allClear.addEventListener(`click`, () => {
      display.textContent = numberOne = "0";
      numberTwo = "0";
      operator = "";
+     result = false;
+     error = false;
 });
 
 let digits = document.querySelectorAll(".digits");
 digits.forEach((button) => {
     button.addEventListener(`click`, () => {
+        if (error) return;
+
         if (operator === ""){
             display.textContent = setNumberOne(button.textContent);
         } else {
