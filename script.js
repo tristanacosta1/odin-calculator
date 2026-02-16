@@ -25,6 +25,7 @@ function operate(operate, numOne, numTwo) {
 
     let number1 = Number(numOne);
     let number2 = Number(numTwo);
+    
 
     switch(operate) {
         case "+":
@@ -59,6 +60,14 @@ function setNumberTwo(number) {
     } else {
         numberTwo += number;
         return number;
+    }
+}
+
+function ifFloat(value) {
+    if (value % 1 !== 0) {
+        return value.toFixed(2);
+    } else {
+        return value;
     }
 }
 
@@ -107,7 +116,7 @@ equal.addEventListener('click', () => {
     if (numberOne === "0" || numberTwo === "") {
         return;
     } else {
-        display.textContent = numberOne = operate(operator, numberOne, numberTwo);
+        display.textContent = numberOne = ifFloat(operate(operator, numberOne, numberTwo));
     }
 });
 
