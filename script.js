@@ -42,12 +42,10 @@ function operate(operate, numOne, numTwo) {
 }
 
 function setNumberOne(number) {
-    if (numberOne === "0") {
+    if (numberOne === "0" || result === true) {
         numberOne = number;
-        return numberOne;
-    } else if (result === true) {
         result = false;
-        return numberOne = number;
+        return numberOne;
     } else {
         numberOne += number;
         return numberOne;
@@ -95,10 +93,7 @@ allClear.addEventListener(`click`, () => {
 let digits = document.querySelectorAll(".digits");
 digits.forEach((button) => {
     button.addEventListener(`click`, () => {
-        if (result === true){
-            display.textContent = setNumberOne(button.textContent);
-        }
-        else if (operator === ""){
+        if (operator === ""){
             display.textContent = setNumberOne(button.textContent);
         } else {
             display.textContent += setNumberTwo(button.textContent);
@@ -108,9 +103,12 @@ digits.forEach((button) => {
 
 let equal = document.querySelector(".equal");
 equal.addEventListener('click', () => {
-    if (numberOne === "0") return;
-    display.textContent = numberOne = operate(operator, numberOne, numberTwo);
     result = true;
+    if (numberOne === "0" || numberTwo === "") {
+        return;
+    } else {
+        display.textContent = numberOne = operate(operator, numberOne, numberTwo);
+    }
 });
 
 
