@@ -82,7 +82,7 @@ let operators = document.querySelectorAll(".operator");
 
 operators.forEach((operatorButton) => {
     operatorButton.addEventListener('click', () => {
-        if (error) return;
+        
 
         if (operator !== "" && numberTwo !== ""){
             display.textContent = numberOne = operate(operator, numberOne, numberTwo);
@@ -130,7 +130,3 @@ equal.addEventListener('click', () => {
         display.textContent = numberOne = ifFloat(operate(operator, numberOne, numberTwo));
     }
 });
-
-
-
-
